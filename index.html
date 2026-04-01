@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Okul Panosu</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <h1>Okul Panosu</h1>
+      <p>Öğrenci, sınıf ve ödev yönetimi</p>
+    </header>
+
+    <main>
+      <section id="login-screen" class="card">
+        <h2>Giriş Yap</h2>
+        <div class="tabs">
+          <button id="teacher-tab" class="tab active">Öğretmen</button>
+          <button id="student-tab" class="tab">Öğrenci</button>
+        </div>
+        <div class="login-form">
+          <label>Kullanıcı adı</label>
+          <input id="login-username" type="text" placeholder="Kullanıcı adı" />
+          <label>Şifre</label>
+          <input id="login-password" type="password" placeholder="Şifre" />
+          <button id="login-button">Giriş</button>
+          <p id="login-message" class="message"></p>
+        </div>
+        <div id="teacher-signup-section" class="login-form">
+          <h3>Öğretmen Kaydı</h3>
+          <label>Yeni kullanıcı adı</label>
+          <input id="signup-username" type="text" placeholder="Kullanıcı adı" />
+          <label>Yeni şifre</label>
+          <input id="signup-password" type="password" placeholder="Şifre" />
+          <label>Yönetici kodu</label>
+          <input id="signup-master-key" type="password" placeholder="ke46gma57uz9kon6" />
+          <button id="signup-button">Öğretmen Kaydı</button>
+          <p id="signup-message" class="message"></p>
+        </div>
+        <div id="student-signup-section" class="login-form hidden">
+          <h3>Öğrenci Kaydı</h3>
+          <label>Adı Soyadı</label>
+          <input id="student-signup-name" type="text" placeholder="Adı Soyadı" />
+          <label>Kullanıcı adı</label>
+          <input id="student-signup-username" type="text" placeholder="Kullanıcı adı" />
+          <label>Şifre</label>
+          <input id="student-signup-password" type="password" placeholder="Şifre" />
+          <label>Sınıf Seç</label>
+          <select id="student-signup-class"></select>
+          <button id="student-signup-button">Öğrenci Kaydı</button>
+          <p id="student-signup-message" class="message"></p>
+        </div>
+      </section>
+
+      <section id="teacher-dashboard" class="card hidden">
+        <div class="dashboard-header">
+          <h2>Öğretmen Paneli</h2>
+          <button id="logout-button" class="secondary">Çıkış</button>
+        </div>
+
+        <div class="panel-grid">
+          <div class="panel-card">
+            <h3>Sınıf Ekle</h3>
+            <label>Sınıf Adı</label>
+            <input id="class-name" type="text" placeholder="Sınıf adı" />
+            <button id="add-class-button">Sınıfı Ekle</button>
+          </div>
+
+          <div class="panel-card">
+            <h3>Ödev Ekle</h3>
+            <label>Ödev Başlığı</label>
+            <input id="task-title" type="text" placeholder="Ödev başlığı" />
+            <label>Açıklama</label>
+            <textarea id="task-desc" rows="3" placeholder="Açıklama"></textarea>
+            <label>Sınıf Seç</label>
+            <select id="task-class"></select>
+            <button id="add-task-button">Ödevi Ekle</button>
+          </div>
+
+          <div class="panel-card full-width">
+            <h3>Öğrenci Ekle</h3>
+            <label>Adı Soyadı</label>
+            <input id="student-name" type="text" placeholder="Öğrenci adı" />
+            <label>Sınıf Seç</label>
+            <select id="student-class"></select>
+            <button id="add-student-button">Öğrenciyi Ekle</button>
+            <p class="hint">Her öğrenciye özel şifre otomatik olarak oluşturulur.</p>
+          </div>
+        </div>
+
+        <div class="panel-grid">
+          <div class="panel-card full-width">
+            <h3>Sınıflar</h3>
+            <div id="class-list" class="list"></div>
+          </div>
+
+          <div class="panel-card full-width">
+            <h3>Ödevler</h3>
+            <div id="task-list" class="list"></div>
+          </div>
+
+          <div class="panel-card full-width">
+            <h3>Öğrenciler ve Şifreler</h3>
+            <div id="student-list" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="student-dashboard" class="card hidden">
+        <div class="dashboard-header">
+          <h2>Öğrenci Paneli</h2>
+          <button id="student-logout-button" class="secondary">Çıkış</button>
+        </div>
+        <div class="student-info">
+          <p>Öğrenci: <span id="student-name-display"></span></p>
+          <p>Sınıf: <span id="student-class-display"></span></p>
+        </div>
+        <div class="panel-card full-width">
+          <h3>Ödevler</h3>
+          <div id="student-task-list" class="list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
